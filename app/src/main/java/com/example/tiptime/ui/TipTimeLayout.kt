@@ -29,6 +29,9 @@ import com.example.tiptime.R
 import com.example.tiptime.ui.viewmodels.StartViewModel
 import com.example.tiptime.ui.viewmodels.TipViewModel
 import com.example.tiptime.ui.components.TipTimeTopBar
+import com.example.tiptime.ui.screens.TipTimeEditScreen
+import com.example.tiptime.ui.screens.TipTimeResultScreen
+import com.example.tiptime.ui.screens.TipTimeStartScreen
 
 const val TAG = "TipTimeLayout"
 
@@ -120,9 +123,9 @@ fun TipTimeLayout(
                 TipTimeResultScreen(
                     tipTimeViewModel = tipTimeViewModel,
                     onBackButtonClicked = {
-                        navController.navigate(Routes.Start.route) {popUpTo(0)}
+                        navController.navigate(Routes.Start.route) { popUpTo(0) }
                         tipTimeViewModel.resetTip() //ADD THIS
-                        },
+                    },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(10.dp)

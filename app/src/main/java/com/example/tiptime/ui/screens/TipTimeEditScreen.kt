@@ -1,4 +1,4 @@
-package com.example.tiptime.ui
+package com.example.tiptime.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +25,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tiptime.R
+import com.example.tiptime.ui.components.EditNumberField
+import com.example.tiptime.ui.components.RoundTheTipRow
 import com.example.tiptime.ui.viewmodels.TipViewModel
 
 @Composable

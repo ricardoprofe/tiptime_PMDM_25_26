@@ -3,9 +3,9 @@ package com.example.tiptime.ui.viewmodels
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.tiptime.data.Tip
+import com.example.tiptime.data.tip.Tip
 import com.example.tiptime.data.TipDatabase
-import com.example.tiptime.data.TipRepository
+import com.example.tiptime.data.tip.TipRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map

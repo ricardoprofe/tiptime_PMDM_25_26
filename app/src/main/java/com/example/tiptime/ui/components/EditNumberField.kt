@@ -1,4 +1,4 @@
-package com.example.tiptime.ui
+package com.example.tiptime.ui.components
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

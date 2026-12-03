@@ -1,4 +1,4 @@
-package com.example.tiptime.ui
+package com.example.tiptime.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

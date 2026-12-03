@@ -1,4 +1,4 @@
-package com.example.tiptime.data
+package com.example.tiptime.data.tip
 
 import kotlinx.coroutines.flow.Flow
 
