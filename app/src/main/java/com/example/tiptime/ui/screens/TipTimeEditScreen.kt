@@ -25,14 +25,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tiptime.R
-import com.example.tiptime.viewmodels.TipTimeViewModel
+import com.example.tiptime.ui.viewmodels.TipViewModel
 
 @Composable
 fun TipTimeEditScreen(
     onNextButtonClicked: () -> Unit,
     backNavigation: () -> Unit,
     modifier: Modifier = Modifier,
-    tipTimeViewModel: TipTimeViewModel = viewModel(),
+    tipTimeViewModel: TipViewModel = viewModel(),
     tipId: Int? = 0
 ) {
     // Use LaunchedEffect to load the tip when the screen is first displayed

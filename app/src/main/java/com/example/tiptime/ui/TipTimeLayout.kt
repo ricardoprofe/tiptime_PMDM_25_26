@@ -2,20 +2,14 @@ package com.example.tiptime.ui
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,12 +26,15 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.tiptime.R
-import com.example.tiptime.viewmodels.StartViewModel
-import com.example.tiptime.viewmodels.TipTimeViewModel
+import com.example.tiptime.ui.viewmodels.StartViewModel
+import com.example.tiptime.ui.viewmodels.TipViewModel
+import com.example.tiptime.ui.components.TipTimeTopBar
+
+const val TAG = "TipTimeLayout"
 
 @Composable
 fun TipTimeLayout(
-    tipTimeViewModel: TipTimeViewModel = viewModel(),
+    tipTimeViewModel: TipViewModel = viewModel(),
     startViewModel: StartViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
@@ -51,6 +48,7 @@ fun TipTimeLayout(
             currentRoute.startsWith(r.route + "/") ||
             currentRoute == r.withArg()
     } ?: Routes.Start
+    Log.d(TAG, "Current route: $currentRoute")
 
     val context = LocalContext.current
     val uiState by tipTimeViewModel.uiState.collectAsState()
@@ -68,7 +66,7 @@ fun TipTimeLayout(
         floatingActionButton = {
             // Add a FAB only on the Start screen
             if (currentScreen == Routes.Start) {
-                androidx.compose.material3.FloatingActionButton(
+                FloatingActionButton(  //androidx.compose.material3
                     onClick = {
                         tipTimeViewModel.resetTip() //ADD THIS
                         navController.navigate(Routes.EditTip.createRouteFor(0))
@@ -108,7 +106,7 @@ fun TipTimeLayout(
                 TipTimeEditScreen(
                     tipTimeViewModel = tipTimeViewModel,
                     onNextButtonClicked = {
-                        tipTimeViewModel.saveTipCalculation()
+                        tipTimeViewModel.saveTip()
                         navController.navigate(Routes.TipResult.route)
                     },
                     backNavigation = { navController.navigateUp() },
@@ -134,44 +132,7 @@ fun TipTimeLayout(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun TipTimeTopBar(
-    currentScreen: Routes,
-    canNavigateBack: Boolean,
-    modifier: Modifier = Modifier,
-    navigateUp: () -> Unit = {},
-    showShare: Boolean = false,
-    onShareClicked: () -> Unit = {},
-) {
-    TopAppBar(
-        title = { Text(stringResource(currentScreen.title)) },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-        ),
-        modifier = modifier,
-        navigationIcon = {
-            if (canNavigateBack) {
-                IconButton(onClick = navigateUp) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.back)
-                    )
-                }
-            }
-        },
-        actions = {
-            if (showShare) {
-                IconButton(onClick = onShareClicked) {
-                    Icon(
-                        imageVector = Icons.Filled.Share,
-                        contentDescription = stringResource(R.string.share)
-                    )
-                }
-            }
-        }
-    )
-}
+
 
 /**
  * Create an intent to share the tip and total amount

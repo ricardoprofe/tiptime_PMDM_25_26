@@ -1,4 +1,4 @@
-package com.example.tiptime.viewmodels
+package com.example.tiptime.ui.viewmodels
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -18,13 +18,13 @@ import kotlin.math.ceil
 /**
  * ViewModel for the Tip Time app.
  */
-class TipTimeViewModel(application: Application): AndroidViewModel(application) {
+class TipViewModel(application: Application): AndroidViewModel(application) {
     //UI state
-    private val _uiState = MutableStateFlow(TipTimeState())
+    private val _uiState = MutableStateFlow(TipState())
     /**
      * The UI state for the Tip Time app.
      */
-    val uiState : StateFlow<TipTimeState> = _uiState.asStateFlow()
+    val uiState : StateFlow<TipState> = _uiState.asStateFlow()
 
     // Variable to hold the ID of the tip being edited
     private var currentTipId: Int? = null
@@ -130,7 +130,7 @@ class TipTimeViewModel(application: Application): AndroidViewModel(application) 
         }
     }
 
-    fun saveTipCalculation() {
+    fun saveTip() {
         // Launch a coroutine in the ViewModel's scope
         viewModelScope.launch {
             val tip = Tip(
@@ -165,6 +165,6 @@ class TipTimeViewModel(application: Application): AndroidViewModel(application) 
     // Function to reset the state for a new tip entry
     fun resetTip() {
         currentTipId = null
-        _uiState.value = TipTimeState() // Reset to default state
+        _uiState.value = TipState() // Reset to default state
     }
 }

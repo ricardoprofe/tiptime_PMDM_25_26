@@ -21,13 +21,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tiptime.R
-import com.example.tiptime.viewmodels.TipTimeViewModel
+import com.example.tiptime.ui.viewmodels.TipViewModel
 
 @Composable
 fun TipTimeResultScreen(
     onBackButtonClicked: () -> Unit,
     modifier: Modifier = Modifier,
-    tipTimeViewModel: TipTimeViewModel = viewModel(),
+    tipTimeViewModel: TipViewModel = viewModel(),
 ) {
     val tipTimeUiState by tipTimeViewModel.uiState.collectAsState()
 

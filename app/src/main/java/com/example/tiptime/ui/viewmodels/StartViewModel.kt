@@ -1,4 +1,4 @@
-package com.example.tiptime.viewmodels
+package com.example.tiptime.ui.viewmodels
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel

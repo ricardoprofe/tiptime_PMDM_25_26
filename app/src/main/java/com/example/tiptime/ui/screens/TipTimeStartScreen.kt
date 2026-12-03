@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tiptime.R
 import com.example.tiptime.data.Tip
-import com.example.tiptime.viewmodels.StartViewModel
+import com.example.tiptime.ui.viewmodels.StartViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

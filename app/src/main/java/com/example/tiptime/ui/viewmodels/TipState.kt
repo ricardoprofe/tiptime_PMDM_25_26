@@ -1,6 +1,6 @@
-package com.example.tiptime.viewmodels
+package com.example.tiptime.ui.viewmodels
 
-data class TipTimeState (
+data class TipState (
     val id : Int? = 0,
     val amountInput: String = "",
     val tipInput: String = "15",
